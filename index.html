@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Luxury Real Estate | Trusted Investments</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Luxury Palette */
+            --black: #0a0a0a;
+            --ivory: #fdfcfb;
+            --gold: #c5a059;
+            --gold-glow: rgba(197, 160, 89, 0.3);
+            --navy: #001f3f;
+            --beige: #d4b996;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --bg: #0a0a0a;
+            --transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        [data-theme="light"] {
+            --bg: #fdfcfb;
+            --text: #0a0a0a;
+            --glass: rgba(0, 0, 0, 0.03);
+            --glass-border: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            width: 10px; height: 10px; background: var(--gold);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000;
+        }
+        #cursor-glow {
+            width: 40px; height: 40px; border: 1px solid var(--gold);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* --- Loader --- */
+        #loader {
+            position: fixed; inset: 0; background: var(--black);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 11000; transition: opacity 0.8s ease;
+        }
+        .skyline-svg {
+            width: 300px; fill: none; stroke: var(--gold); stroke-width: 1;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: draw 3s forwards ease-in-out;
+        }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .loader-text { margin-top: 20px; letter-spacing: 5px; color: var(--gold); font-size: 0.8rem; }
+
+        /* --- Global Elements --- */
+        .serif { font-family: 'Playfair Display', serif; }
+        .gold-text { color: var(--gold); }
+        .btn {
+            padding: 12px 28px; border: 1px solid var(--gold); background: transparent;
+            color: var(--gold); text-transform: uppercase; font-size: 0.75rem;
+            letter-spacing: 2px; font-weight: 700; transition: var(--transition);
+            text-decoration: none; display: inline-block; position: relative; overflow: hidden;
+        }
+        .btn:hover { background: var(--gold); color: var(--black); box-shadow: 0 0 20px var(--gold-glow); }
+        
+        /* --- Navbar --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 30px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: var(--transition);
+        }
+        nav.scrolled {
+            padding: 15px 8%; background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold); font-weight: 700; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: inherit; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .hero-video {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; filter: brightness(0.4);
+        }
+        .hero-badge {
+            background: var(--gold-glow); padding: 5px 15px; border: 1px solid var(--gold);
+            font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 20px; display: inline-block;
+        }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero p { max-width: 700px; margin: 0 auto 40px; opacity: 0.8; line-height: 1.8; }
+
+        /* --- Floating Search Box --- */
+        .search-box {
+            background: var(--glass); backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border); padding: 30px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+            width: 80%; position: absolute; bottom: -50px; left: 50%;
+            transform: translateX(-50%); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .filter-group { display: flex; flex-direction: column; text-align: left; }
+        .filter-group label { font-size: 0.6rem; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .filter-group select, .filter-group input {
+            background: transparent; border: none; border-bottom: 1px solid var(--gold);
+            color: white; padding: 5px 0; outline: none;
+        }
+
+        /* --- Sections --- */
+        section { padding: 120px 8% 80px; position: relative; }
+        .sec-title { margin-bottom: 60px; }
+        .sec-title h2 { font-size: 3rem; margin-bottom: 10px; }
+        
+        /* --- Property Cards --- */
+        .prop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .prop-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            overflow: hidden; transition: var(--transition); position: relative;
+        }
+        .prop-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .prop-img { height: 280px; position: relative; overflow: hidden; }
+        .prop-img img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .prop-card:hover .prop-img img { transform: scale(1.1); }
+        .prop-content { padding: 25px; }
+        .price { font-size: 1.4rem; font-weight: 700; color: var(--gold); display: block; margin-bottom: 5px; }
+        .loc { font-size: 0.85rem; opacity: 0.7; margin-bottom: 15px; display: block; }
+        
+        /* --- Amenities Bar --- */
+        .amenities { display: flex; gap: 15px; border-top: 1px solid var(--glass-border); padding-top: 15px; }
+        .amenity-item { font-size: 0.7rem; display: flex; align-items: center; gap: 5px; opacity: 0.8; }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; grid-auto-rows: 200px;
+        }
+        .gallery-item { position: relative; overflow: hidden; border: 1px solid var(--glass-border); }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(0.7); }
+
+        /* --- Reveal --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- WhatsApp Float --- */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366;
+            width: 60px; height: 60px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; color: white;
+            z-index: 999; box-shadow: 0 10px 20px rgba(0,0,0,0.3); text-decoration: none;
+        }
+
+        /* --- Footer --- */
+        footer { background: #050505; padding: 80px 8% 40px; border-top: 1px solid var(--gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; }
+        .footer-title { color: var(--gold); margin-bottom: 25px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; }
+        .footer-links { list-style: none; line-height: 2.5; font-size: 0.85rem; opacity: 0.7; }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.5rem; }
+            .search-box { grid-template-columns: 1fr 1fr; bottom: -100px; width: 90%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <svg class="skyline-svg" viewBox="0 0 100 50">
+            <path d="M0 50 L0 30 L10 30 L10 10 L25 10 L25 25 L40 25 L40 5 L60 5 L60 30 L75 30 L75 15 L90 15 L90 50 Z" />
+        </svg>
+        <div class="loader-text">AS LUXURY REAL ESTATE</div>
+    </div>
+
+    <div id="cursor"></div>
+    <div id="cursor-glow"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">AS LUXURY</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size: 1.2rem;">🌓</button>
+            <a href="#" class="btn">List Property</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <!-- Using high-quality placeholder for architectural visual -->
+        <img src="https://images.unsplash.com/photo-1600585154340-be6191dae10c?auto=format&fit=crop&q=80&w=1920" class="hero-video" alt="Luxury Villa">
+        <div class="hero-content">
+            <span class="hero-badge">Curated High-Ticket Properties</span>
+            <h1 class="serif">Luxury Living.<br>Trusted <span class="gold-text">Investments.</span></h1>
+            <p>Dubai-grade architectural marvels and premium investment projects starting from ₹14,999/sq.ft. Discover the pinnacle of real estate excellence.</p>
+            <div style="display:flex; gap:20px; justify-content:center;">
+                <a href="#properties" class="btn">Explore Properties</a>
+                <a href="#" class="btn" style="background: var(--gold); color: var(--black);">WhatsApp Inquiry</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <div class="filter-group">
+                <label>Location</label>
+                <select>
+                    <option>Dubai Marina</option>
+                    <option>Palm Jumeirah</option>
+                    <option>Downtown Dubai</option>
+                    <option>New Delhi NCR</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Property Type</label>
+                <select>
+                    <option>Luxury Villa</option>
+                    <option>Penthouse</option>
+                    <option>Commercial Space</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Budget</label>
+                <input type="text" placeholder="₹15,000 - ₹50,000 /sqft">
+            </div>
+            <div class="filter-group">
+                <label>&nbsp;</label>
+                <button class="btn" style="background:var(--gold); color:var(--black);">Search Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="properties">
+        <div class="sec-title reveal">
+            <span class="gold-text">Exquisite Collection</span>
+            <h2 class="serif">Featured Properties</h2>
+        </div>
+        <div class="prop-grid">
+            <!-- Property 1 -->
+            <div class="prop-card reveal">
+                <div class="prop-img">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Villa">
+                </div>
+                <div class="prop-content">
+                    <span class="price">₹14,999/sqft</span>
+                    <h3 class="serif">The Golden Penthouse</h3>
+                    <span class="loc">📍 Sky High Ave, Downtown</span>
+                    <div class="amenities">
+                        <span class="amenity-item">🛏️ 4 Bed</span>
+                        <span class="amenity-item">🚿 5 Bath</span>
+                        <span class="amenity-item">📏 4500 sqft</span>
+                    </div>
+                    <div style="margin-top:20px; display:flex; gap:10px;">
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px;">Details</a>
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px; background:var(--gold); color:var(--black);">Inquire</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Property 2 -->
+            <div class="prop-card reveal" style="transition-delay: 0.1s;">
+                <div class="prop-img">
+                    <img src="https://images.unsplash.com/photo-1600607687940-4ad2364775a3?auto=format&fit=crop&q=80&w=800" alt="Mansion">
+                </div>
+                <div class="prop-content">
+                    <span class="price">₹22,500/sqft</span>
+                    <h3 class="serif">Ocean Breeze Villa</h3>
+                    <span class="loc">📍 Palm Coast, Dubai</span>
+                    <div class="amenities">
+                        <span class="amenity-item">🛏️ 6 Bed</span>
+                        <span class="amenity-item">🏊 Private Pool</span>
+                        <span class="amenity-item">📏 8200 sqft</span>
+                    </div>
+                    <div style="margin-top:20px; display:flex; gap:10px;">
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px;">Details</a>
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px; background:var(--gold); color:var(--black);">Inquire</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Property 3 -->
+            <div class="prop-card reveal" style="transition-delay: 0.2s;">
+                <div class="prop-img">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" alt="Office">
+                </div>
+                <div class="prop-content">
+                    <span class="price">₹18,200/sqft</span>
+                    <h3 class="serif">Elite Tech Plaza</h3>
+                    <span class="loc">📍 Financial District</span>
+                    <div class="amenities">
+                        <span class="amenity-item">🏢 Comm.</span>
+                        <span class="amenity-item">🚗 20+ Parking</span>
+                        <span class="amenity-item">📏 12000 sqft</span>
+                    </div>
+                    <div style="margin-top:20px; display:flex; gap:10px;">
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px;">Details</a>
+                        <a href="#" class="btn" style="flex:1; text-align:center; padding: 10px; background:var(--gold); color:var(--black);">Inquire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background: #050505;">
+        <div class="sec-title reveal">
+            <h2 class="serif gold-text">Visual Excellence</h2>
+            <p>Glimpse of architectural masterpieces</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format&fit=crop&w=800"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=800"></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="prop-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+            <div class="reveal">
+                <h2 class="serif" style="font-size: 3.5rem;">Secure Your <span class="gold-text">Legacy.</span></h2>
+                <p style="margin: 30px 0;">Our investment advisors are available 24/7 to provide personalized property portfolio consultations.</p>
+                <div class="footer-title">Headquarters</div>
+                <p>Level 88, Burj Park Towers<br>Downtown Dubai, UAE</p>
+            </div>
+            <div class="reveal" style="background:var(--glass); padding: 40px; border: 1px solid var(--glass-border);">
+                <form>
+                    <input type="text" placeholder="Full Name" style="width:100%; padding:15px; background:transparent; border:1px solid var(--gold); color:white; margin-bottom:20px;">
+                    <input type="email" placeholder="Email Address" style="width:100%; padding:15px; background:transparent; border:1px solid var(--gold); color:white; margin-bottom:20px;">
+                    <select style="width:100%; padding:15px; background:transparent; border:1px solid var(--gold); color:white; margin-bottom:20px;">
+                        <option>Interested in Luxury Villa</option>
+                        <option>Interested in Investment Plot</option>
+                        <option>Interested in Commercial</option>
+                    </select>
+                    <textarea placeholder="Message" style="width:100%; height:100px; padding:15px; background:transparent; border:1px solid var(--gold); color:white; margin-bottom:20px;"></textarea>
+                    <button class="btn" style="width:100%; background:var(--gold); color:var(--black);">Request Call Back</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="logo">AS LUXURY</div>
+                <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">Redefining global real estate standards with unparalleled luxury and transparent investment structures.</p>
+            </div>
+            <div>
+                <div class="footer-title">Portfolio</div>
+                <ul class="footer-links">
+                    <li>Dubai Residences</li>
+                    <li>Global Penthouses</li>
+                    <li>Architectural Projects</li>
+                    <li>Yield-High Commercials</li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-title">Company</div>
+                <ul class="footer-links">
+                    <li>About AS Solutions</li>
+                    <li>Investor Relations</li>
+                    <li>Legal Compliance</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--glass-border); font-size: 0.7rem; opacity: 0.5; letter-spacing: 2px;">
+            © 2026 AS WEB SOLUTIONS. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <a href="#" class="wa-float">
+        <svg fill="#fff" width="30" height="30" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884 0 2.225.584 3.914 1.574 5.611l-.973 3.548 3.888-.96zm11.367-7.157c-.301-.15-.1.417-.666-.334-.179-.247-.526-.349-.783-.417-.257-.067-2.106-.883-2.106-.883-.301-.151-.518-.227-.718.075s-.769.979-.944 1.18-.351.226-.651.075-1.272-.469-2.423-1.494c-.895-.797-1.498-1.784-1.674-2.085s-.019-.465.131-.614c.135-.133.301-.351.451-.526.149-.174.199-.299.299-.499s.05-.375-.025-.526c-.075-.151-.718-1.73-.997-2.404-.265-.64-.533-.55-.718-.55h-.614c-.201 0-.527.075-.802.375s-1.053 1.028-1.053 2.507c0 1.479 1.078 2.909 1.228 3.109s2.122 3.239 5.138 4.542c.717.311 1.277.496 1.714.635.722.23 1.378.197 1.897.12.579-.086 1.781-.727 2.032-1.429.251-.702.251-1.305.176-1.43z"/></svg>
+    </a>
+
+    <script>
+        // --- Custom Cursor ---
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            glow.style.left = e.clientX - 15 + 'px';
+            glow.style.top = e.clientY - 15 + 'px';
+        });
+
+        // --- Theme Toggle ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+        }
+
+        // --- Scroll Reveal ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Loader ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 800);
+            }, 2500);
+        });
+
+        // --- Navbar Scroll ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // --- Search Scroll Sync ---
+        window.addEventListener('scroll', () => {
+            const search = document.querySelector('.search-box');
+            let offset = window.scrollY * 0.1;
+            if (window.innerWidth > 992) {
+                search.style.transform = `translateX(-50%) translateY(${-offset}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
